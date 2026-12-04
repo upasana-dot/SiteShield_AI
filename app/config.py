@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     db_name: str = "siteshield"
 
     # ML model configuration
-    model_path: str = "models/v1/best.pt"
+    model_path: str = "models/v1/best.onnx"
     model_meta_path: str = "models/v1/metadata.json"
 
     # API configuration
@@ -70,10 +70,10 @@ class Settings(BaseSettings):
     )
 
     # Detection configuration
-    img_size: int = 640
+    img_size: int = 416
     base_conf: float = 0.20
     cooldown_seconds: int = 30
-    max_frame_width: int = 960
+    max_frame_width: int = 640
     track_timeout_seconds: int = 10
 
     model_config = SettingsConfigDict(

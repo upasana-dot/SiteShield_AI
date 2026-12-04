@@ -8,4 +8,4 @@ router = APIRouter(tags=["health"])
 
 @router.get("/health")
 def health() -> dict:
-    return {"api": "ok", "model_loaded": detector.model is not None, "db_connected": is_mongo_connected()}
+    return {"api": "ok", "model_loaded": detector.session is not None, "db_connected": is_mongo_connected()}
